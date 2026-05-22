@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -pl hify-provider -am compile -q -DskipTests)",
+      "Bash(mvn -pl hify-provider -am compile -DskipTests)",
+      "Bash(mvn -pl hify-provider -am clean compile -DskipTests)",
+      "PowerShell($path = 'F:\\\\claudeWork\\\\hify\\\\hify-common\\\\src\\\\main\\\\java\\\\com\\\\hify\\\\common\\\\util\\\\RedisUtil.java'; $content = [System.IO.File]::ReadAllText\\($path\\); $fixed = $content -replace 'redi\\\\s{5,}sTemplate', 'redisTemplate'; [System.IO.File]::WriteAllText\\($path, $fixed\\); if \\($content -eq $fixed\\) { Write-Output 'NO_CHANGE' } else { Write-Output 'FIXED' })",
+      "Bash(npx vue-tsc *)",
+      "Bash(echo \"exit=$?\")"
+    ]
+  }
+}

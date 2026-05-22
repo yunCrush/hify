@@ -1,0 +1,126 @@
+# ─────────────────────────────────────────────────────
+# Hify 应用配置（默认值供本地开发使用，生产用环境变量覆盖）
+# ─────────────────────────────────────────────────────
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+  # SSE 长连接：tomcat 默认 keep-alive 是 60s，加大避免短链断流
+  tomcat:
+    connection-timeout: 20s
+    keep-alive-timeout: 130s
+
+spring:
+  application:
+    name: hify
+  # 本地开发默认 dev profile；生产部署用环境变量 SPRING_PROFILES_ACTIVE=prod 覆盖。
+  # dev 下 CacheConfig 会装配 NoOpCacheManager，所有 @Cacheable 退化为直接查库，
+  # 避免开发期被陈旧缓存误导（手工造数据 / 排查时无需 FLUSHDB）。
+  profiles:
+    active: dev
+
+  # ── 业务数据库 MySQL（hify-app 主数据源）────────────
+  # 密码必须通过环境变量 HIFY_DB_PASSWORD 注入；默认值 CHANGE_ME 触发认证失败，
+  # 强制开发者在 IDE/CI/容器中显式提供，避免明文密码进入 git。
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${HIFY_DB_HOST:localhost}:${HIFY_DB_PORT:3306}/${HIFY_DB_NAME:hify}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: ${HIFY_DB_USERNAME:root}
+    password: ${HIFY_DB_PASSWORD:CHANGE_ME}
+    hikari:
+      pool-name: HifyHikariPool
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # ── SQL 初始化（schema + data）────────────────────────
+  sql:
+    init:
+      data-locations: classpath:db/schema.sql
+
+  # ── Redis（会话上下文 + 配置缓存）──────────────────
+  data:
+    redis:
+      host: ${HIFY_REDIS_HOST:localhost}
+      port: ${HIFY_REDIS_PORT:6379}
+      # 当前 Redis 无密码；启用时取消注释，并通过 HIFY_REDIS_PASSWORD 环境变量注入
+      # password: ${HIFY_REDIS_PASSWORD:}
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+          max-wait: 1000ms
+
+  # ── HTTP 请求体上限（文档上传走专用接口，此处保留默认）─
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+# ── MyBatis-Plus ─────────────────────────────────────
+# 当前项目纯用 LambdaQueryWrapper（CLAUDE.md §7.1），无 XML mapper。
+# 若将来加复杂 JOIN 需要 XML mapper，再补回 mapper-locations 与 type-aliases-package。
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    # 开发期打印 SQL，生产环境关闭（用 Spring profile 切换）
+    # 走 SLF4J 让 SQL 日志和应用日志共用 logback 通道（含编码、滚动策略）；
+    # 之前用 StdOutImpl 会绕过 logback 直写 System.out，在 Windows 控制台（cp936）下
+    # UTF-8 bytes 会被解码成 mojibake（中文乱码）。
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto                     # 主键策略与 CLAUDE.md 4.1 对齐：BIGINT 自增
+      logic-delete-field: deleted       # 全局逻辑删除字段名
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# ── pgvector（向量库，由 hify-knowledge 自行装配 JdbcTemplate）─
+# 不进 spring.datasource，避免 MyBatis-Plus 误连
+# 密码必须通过 HIFY_PGVECTOR_PASSWORD 环境变量注入
+pgvector:
+  datasource:
+    url: jdbc:postgresql://${HIFY_PGVECTOR_HOST:localhost}:${HIFY_PGVECTOR_PORT:5432}/${HIFY_PGVECTOR_DB:rag_test}
+    username: ${HIFY_PGVECTOR_USERNAME:pgvector}
+    password: ${HIFY_PGVECTOR_PASSWORD:CHANGE_ME}
+    driver-class-name: org.postgresql.Driver
+
+# ── Resilience4j 熔断器 ──────────────────────────────
+resilience4j:
+  circuitbreaker:
+    configs:
+      llm-default:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+
+# ── 日志 ─────────────────────────────────────────────
+logging:
+  charset:
+    # 强制 logback ConsoleAppender 用 UTF-8 输出，避免 Windows 终端 cp936 解码 UTF-8 bytes 产生乱码
+    console: UTF-8
+    file: UTF-8
+  level:
+    # MyBatis SQL 日志开关：切到 slf4j 后通过 logger 级别控制 SQL 是否打印
+    com.hify: DEBUG
+
+# ── Actuator 健康检查 ────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

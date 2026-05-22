@@ -1,0 +1,161 @@
+/*  ════════════════════════════════════════════════════════════
+ *  Hify Design Tokens
+ *  浅底 + 蓝紫科技感 · 参考 Linear / Supabase
+ *
+ *  组件代码只使用「语义令牌」（Semantic Tokens），
+ *  不要直接引用「色板」（Palette）—— 便于后续换肤 / 出深色模式。
+ *  ════════════════════════════════════════════════════════════ */
+:root {
+
+  /* ──────────────  色板（Palette）  ────────────── */
+
+  /* Primary · 蓝紫（Indigo）— 主色 / 关键操作 / 链接 */
+  --indigo-50:  #EEF2FF;
+  --indigo-100: #E0E7FF;
+  --indigo-200: #C7D2FE;
+  --indigo-300: #A5B4FC;
+  --indigo-400: #818CF8;
+  --indigo-500: #6366F1;   /* base */
+  --indigo-600: #4F46E5;   /* hover */
+  --indigo-700: #4338CA;   /* active */
+  --indigo-800: #3730A3;
+  --indigo-900: #312E81;
+
+  /* Accent · 青色（Cyan）— 数据可视化 / 状态指示 / 徽标 */
+  --cyan-50:  #ECFEFF;
+  --cyan-100: #CFFAFE;
+  --cyan-200: #A5F3FC;
+  --cyan-300: #67E8F9;
+  --cyan-400: #22D3EE;
+  --cyan-500: #06B6D4;
+  --cyan-600: #0891B2;
+  --cyan-700: #0E7490;
+
+  /* Neutral · 中性（Slate）— 文字 / 背景 / 边框 */
+  --slate-50:  #F8FAFC;
+  --slate-100: #F1F5F9;
+  --slate-200: #E2E8F0;
+  --slate-300: #CBD5E1;
+  --slate-400: #94A3B8;
+  --slate-500: #64748B;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1E293B;
+  --slate-900: #0F172A;
+
+  /* Status · 状态色 */
+  --emerald-500: #10B981;   /* success */
+  --amber-500:   #F59E0B;   /* warning */
+  --red-500:     #EF4444;   /* danger  */
+
+
+  /* ──────────────  语义令牌（Semantic Tokens）  ────────────── */
+
+  /* —— 品牌色 —— */
+  --color-primary:        var(--indigo-500);
+  --color-primary-hover:  var(--indigo-600);
+  --color-primary-active: var(--indigo-700);
+  --color-primary-soft:   var(--indigo-50);
+  --color-primary-border: var(--indigo-200);
+
+  --color-accent:         var(--cyan-500);
+  --color-accent-hover:   var(--cyan-600);
+  --color-accent-soft:    var(--cyan-50);
+
+  /* —— 背景色阶（自下而上）—— */
+  --color-bg-canvas:    #FAFBFC;              /* 页面底层 */
+  --color-bg-surface:   #FFFFFF;              /* 卡片 / 表格 / 弹窗 */
+  --color-bg-subtle:    var(--slate-50);      /* 次级区域 */
+  --color-bg-muted:     var(--slate-100);     /* 占位 / 禁用底 */
+  --color-bg-hover:     var(--slate-100);     /* 行 / 单元 hover */
+  --color-bg-selected:  var(--indigo-50);     /* 选中态 */
+
+  /* —— 深色面板（侧边栏 / 弹层 / 顶部栏复用）—— */
+  --color-bg-dark:          #0B0D14;        /* 接近黑但带蓝紫调，比 #000 柔和 */
+  --color-bg-dark-elevated: #14171F;        /* hover / 选中态背景 */
+
+  /* —— 侧边栏（语义别名，方便组件层引用）—— */
+  --color-sidebar-bg:          var(--color-bg-dark);
+  --color-sidebar-bg-elevated: var(--color-bg-dark-elevated);
+  --color-sidebar-text:        rgba(255, 255, 255, 0.92);
+  --color-sidebar-text-muted:  rgba(255, 255, 255, 0.50);
+  --color-sidebar-text-active: #FFFFFF;
+  --color-sidebar-border:      rgba(255, 255, 255, 0.08);
+  --color-sidebar-accent:      var(--indigo-400);
+
+  /* —— 文字色阶 —— */
+  --color-text-primary:   var(--slate-900);
+  --color-text-secondary: var(--slate-600);
+  --color-text-tertiary:  var(--slate-400);
+  --color-text-disabled:  var(--slate-300);
+  --color-text-inverse:   #FFFFFF;
+  --color-text-link:      var(--indigo-600);
+
+  /* —— 边框 —— */
+  --color-border-subtle:  var(--slate-100);
+  --color-border-default: var(--slate-200);
+  --color-border-strong:  var(--slate-300);
+  --color-border-focus:   var(--indigo-500);
+
+  /* —— 状态语义色（base / soft 两阶覆盖 90% 场景）—— */
+  --color-success:        var(--emerald-500);
+  --color-success-soft:   #ECFDF5;
+  --color-warning:        var(--amber-500);
+  --color-warning-soft:   #FFFBEB;
+  --color-danger:         var(--red-500);
+  --color-danger-soft:    #FEF2F2;
+  --color-info:           var(--cyan-500);
+  --color-info-soft:      var(--cyan-50);
+
+
+  /* ──────────────  圆角  ────────────── */
+  --radius-xs:   4px;     /* 标签 / 徽标 */
+  --radius-sm:   6px;     /* 紧凑控件 */
+  --radius-md:   8px;     /* 默认：按钮 / 输入框 / 下拉 */
+  --radius-lg:   12px;    /* 卡片 / 弹窗 */
+  --radius-xl:   16px;    /* 大型容器 */
+  --radius-full: 9999px;  /* 胶囊 / 头像 */
+
+
+  /* ──────────────  阴影（克制，配浅底）  ──────────────
+   *  采用冷调阴影（slate-900 透明）而非纯黑，配浅底更精致
+   */
+  --shadow-xs:    0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-sm:    0 1px 3px 0 rgba(15, 23, 42, 0.06),
+                  0 1px 2px -1px rgba(15, 23, 42, 0.04);
+  --shadow-md:    0 4px 6px -1px rgba(15, 23, 42, 0.08),
+                  0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg:    0 10px 15px -3px rgba(15, 23, 42, 0.10),
+                  0 4px 6px -4px rgba(15, 23, 42, 0.05);
+  --shadow-xl:    0 20px 25px -5px rgba(15, 23, 42, 0.12),
+                  0 8px 10px -6px rgba(15, 23, 42, 0.05);
+
+  /* 聚焦环 */
+  --shadow-focus:        0 0 0 3px rgba(99, 102, 241, 0.20);
+  --shadow-focus-danger: 0 0 0 3px rgba(239, 68, 68, 0.20);
+
+
+  /* ──────────────  过渡动效  ──────────────
+   *  统一缓动曲线（standard easing）—— 比 linear 自然
+   */
+  --easing-standard:   cubic-bezier(0.4, 0.0, 0.2, 1);
+  --easing-emphasized: cubic-bezier(0.2, 0.0, 0, 1);
+
+  --duration-instant: 80ms;
+  --duration-fast:    150ms;
+  --duration-base:    200ms;
+  --duration-slow:    300ms;
+
+  --transition-color:     color    var(--duration-fast) var(--easing-standard),
+                          background-color var(--duration-fast) var(--easing-standard),
+                          border-color     var(--duration-fast) var(--easing-standard);
+  --transition-shadow:    box-shadow var(--duration-base) var(--easing-standard);
+  --transition-transform: transform  var(--duration-base) var(--easing-emphasized);
+  --transition-all:       all var(--duration-base) var(--easing-standard);
+
+
+  /* ──────────────  字体  ────────────── */
+  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                      'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+}

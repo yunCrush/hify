@@ -1,0 +1,65 @@
+# ===== IDE / 编辑器 =====
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.history/
+
+# ===== Java / Maven 构建产物 =====
+target/
+build/
+out/
+bin/
+dependency-reduced-pom.xml
+.mvn/wrapper/maven-wrapper.jar
+
+# ===== 前端依赖与构建产物 =====
+node_modules/
+dist/
+.cache/
+.vite/
+.pnp.*
+
+# ===== 日志 =====
+logs/
+*.log
+*.log.*
+
+# ===== Spring Boot DevTools 残留 =====
+*.original
+*.lck
+
+# ===== 测试 / 覆盖率 =====
+coverage/
+.nyc_output/
+.scannerwork/
+
+# ===== 环境与本地配置（绝不上传） =====
+.env
+.env.local
+.env.*.local
+application-local.yml
+application-secret.yml
+application-*-local.yml
+
+# ===== OS 元数据 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+Desktop.ini
+
+# ===== 编辑器临时文件 =====
+*.swp
+*.swo
+*~
+.nfs*
+
+# ===== Claude 工具运行时（skills/ 与 settings.json 仍上传） =====
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
+
+# ===== 通用临时 / 备份 =====
+*.tmp
+*.bak
+*.orig
